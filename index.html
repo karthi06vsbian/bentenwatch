@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ben 10 // Omnitrix Alien Database</title>
+  <meta name="description" content="Explore the legendary Ben 10 Omnitrix archive. Interactive Omnitrix simulator, alien DNA stats, lore, and DNA compatibility quiz.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-active">
+
+  <!-- Transformation Flash Overlay -->
+  <div id="transform-flash" class="transform-flash"></div>
+
+  <!-- Background Cyber Grid & Particles -->
+  <div class="grid-overlay"></div>
+  <div class="scanlines"></div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="omnitrix-mini-badge" id="nav-badge">
+          <div class="mini-hourglass"></div>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">OMNITRIX <span class="highlight">OS v10.0</span></span>
+          <span class="brand-sub">CODON STREAM ARCHIVE</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#omnitrix-station" class="nav-link active">Omnitrix</a>
+        <a href="#alien-archive" class="nav-link">Alien Roster</a>
+        <a href="#lore-section" class="nav-link">Codon Lore</a>
+        <a href="#dna-quiz" class="nav-link">DNA Quiz</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="audio-toggle" class="btn-audio" title="Toggle Omnitrix Sound FX">
+          <span class="audio-icon">🔊</span>
+          <span class="audio-label">SFX: ON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION: INTERACTIVE OMNITRIX -->
+    <section id="omnitrix-station" class="hero-section">
+      <div class="container hero-container">
+        
+        <div class="hero-intro">
+          <div class="terminal-badge">
+            <span class="pulsing-dot"></span>
+            GALVAN PRIME // LEVEL 20 TECH DETECTED
+          </div>
+          <h1 class="hero-title">IT'S <span class="hero-green glow-text">HERO TIME</span></h1>
+          <p class="hero-subtitle">
+            Turn the Omnitrix dial to scroll through Alien DNA profiles stored in the Codon Stream. Slam down the core to initiate biological metamorphosis!
+          </p>
+
+          <!-- Dial Mode Controls -->
+          <div class="mode-selector">
+            <span class="mode-label">CORE STATE:</span>
+            <div class="mode-buttons">
+              <button class="btn-mode active" data-mode="active">ACTIVE</button>
+              <button class="btn-mode" data-mode="recharge">RECHARGE</button>
+              <button class="btn-mode" data-mode="self-destruct">SELF-DESTRUCT</button>
+              <button class="btn-mode" data-mode="master-control">MASTER CONTROL</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- The Interactive Omnitrix Dial -->
+        <div class="omnitrix-device-wrap">
+          <div class="omnitrix-housing">
+            
+            <!-- Metallic Wrist Band Straps -->
+            <div class="strap strap-top"></div>
+            <div class="strap strap-bottom"></div>
+
+            <!-- Outer Bezel -->
+            <div class="omnitrix-bezel" id="omnitrix-bezel">
+              <div class="bezel-notch notch-1"></div>
+              <div class="bezel-notch notch-2"></div>
+              <div class="bezel-notch notch-3"></div>
+              <div class="bezel-notch notch-4"></div>
+
+              <!-- Center Pop-up Core -->
+              <div class="omnitrix-core" id="omnitrix-core" title="Click to SLAM and Transform!">
+                <div class="core-glass">
+                  <!-- Hourglass Silhouette / Alien Icon -->
+                  <div class="core-display" id="core-display">
+                    <div class="hourglass-symbol" id="hourglass-symbol">
+                      <div class="hg-triangle top"></div>
+                      <div class="hg-triangle bottom"></div>
+                    </div>
+                    <div class="alien-hologram" id="alien-hologram"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dial Navigation Controls -->
+            <div class="dial-navigation">
+              <button id="prev-alien" class="dial-btn" title="Previous Alien DNA">
+                <span class="arrow">◀</span> PREV
+              </button>
+              <button id="slam-dial" class="dial-btn slam-btn" title="Slam Omnitrix Core!">
+                <span class="slam-icon">⚡</span> SLAM DOWN!
+              </button>
+              <button id="next-alien" class="dial-btn" title="Next Alien DNA">
+                NEXT <span class="arrow">▶</span>
+              </button>
+            </div>
+
+            <div class="dial-status-readout" id="dial-readout">
+              <span class="status-label">SELECTED DNA:</span>
+              <span class="status-name" id="selected-alien-name">HEATBLAST</span>
+              <span class="status-species" id="selected-alien-species">Pyronite • Pyros</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Live Transformation Banner -->
+      <div class="active-transformation-card" id="active-transformation">
+        <div class="container transform-inner">
+          <div class="transform-avatar" id="transform-avatar">🔥</div>
+          <div class="transform-info">
+            <div class="transform-tag">CURRENT TRANSFORMATION</div>
+            <h2 class="transform-name" id="transform-name">HEATBLAST</h2>
+            <p class="transform-quote" id="transform-quote">"You want heat? I got heat to burn!"</p>
+          </div>
+          <div class="transform-actions">
+            <button class="btn-primary" id="btn-inspect-dna">INSPECT FULL STATS</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALIEN ROSTER DATABASE -->
+    <section id="alien-archive" class="alien-section">
+      <div class="container">
+        
+        <div class="section-header">
+          <div class="terminal-badge">CODON DATABASE ARCHIVE</div>
+          <h2 class="section-title">OMNITRIX <span class="hero-green">DNA ROSTER</span></h2>
+          <p class="section-desc">
+            Explore 12 signature alien species harnessed by Ben Tennyson. Search, filter by combat classification, and inspect full genetic telemetry.
+          </p>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="roster-toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="alien-search" placeholder="Search alien, planet, or power...">
+          </div>
+
+          <div class="filter-pills" id="category-filters">
+            <button class="filter-pill active" data-category="all">All DNA (12)</button>
+            <button class="filter-pill" data-category="Brute Force">Brute Force</button>
+            <button class="filter-pill" data-category="Hyperspeed">Speed</button>
+            <button class="filter-pill" data-category="Energy & Elemental">Energy / Fire</button>
+            <button class="filter-pill" data-category="Technology & Brains">Tech & Intellect</button>
+            <button class="filter-pill" data-category="Stealth & Beasts">Stealth & Beasts</button>
+            <button class="filter-pill" data-category="Cosmic Colossus">Cosmic</button>
+          </div>
+        </div>
+
+        <!-- Grid of Alien Cards -->
+        <div class="aliens-grid" id="aliens-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LORE & SPECIFICATIONS SECTION -->
+    <section id="lore-section" class="lore-section">
+      <div class="container">
+        
+        <div class="section-header">
+          <div class="terminal-badge">GALVAN ENCYCLOPEDIA</div>
+          <h2 class="section-title">OMNITRIX <span class="hero-green">LORE & SPECS</span></h2>
+          <p class="section-desc">
+            Created by the smartest being in 3 galaxies, the Omnitrix was engineered not as a weapon, but as an instrument of universal peace.
+          </p>
+        </div>
+
+        <div class="lore-grid">
+          <div class="lore-card">
+            <div class="lore-icon">🧬</div>
+            <h3 class="lore-title">Azmuth's Vision</h3>
+            <p class="lore-text">
+              Invented by <strong>Azmuth of Galvan Prime</strong>, the Omnitrix was built to preserve the genetic samples of over <strong>1,000,912 extinct or endangered sentient species</strong> across the cosmos and allow beings to walk in each other’s shoes.
+            </p>
+            <div class="lore-tag">Level 20 Technology</div>
+          </div>
+
+          <div class="lore-card">
+            <div class="lore-icon">📡</div>
+            <h3 class="lore-title">The Codon Stream</h3>
+            <p class="lore-text">
+              The Omnitrix does not store bulk organic tissue locally; instead, it utilizes a subspace quantum uplink to the <strong>Codon Stream on planet Primus</strong>, transcribing and reconstituting alien DNA onto the user’s molecular structure in microseconds.
+            </p>
+            <div class="lore-tag">Subspace Telemetry</div>
+          </div>
+
+          <div class="lore-card">
+            <div class="lore-icon">🚐</div>
+            <h3 class="lore-title">The Rust Bucket & Plumbers</h3>
+            <p class="lore-text">
+              Accompanied by cousin <strong>Gwen Tennyson</strong> (who masters magical Mana manipulation) and grandfather <strong>Max Tennyson</strong> (a legendary retired Magister of the intergalactic police force known as <em>The Plumbers</em>), Ben defends Earth in their iconic RV.
+            </p>
+            <div class="lore-tag">Plumber Badge 56</div>
+          </div>
+
+          <div class="lore-card">
+            <div class="lore-icon">⚔️</div>
+            <h3 class="lore-title">Vilgax the Conqueror</h3>
+            <p class="lore-text">
+              Warlord of the Chimera Sui Generis and conqueror of 10 worlds. Vilgax stops at nothing to rip the Omnitrix from Ben’s wrist to forge an invincible army of biomechanical alien conquerors.
+            </p>
+            <div class="lore-tag">Arch-Nemesis</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DNA RESONANCE QUIZ -->
+    <section id="dna-quiz" class="quiz-section">
+      <div class="container">
+        
+        <div class="quiz-card">
+          <div class="quiz-header">
+            <div class="terminal-badge">GALVAN COMPATIBILITY SCANNER</div>
+            <h2 class="quiz-title">WHICH <span class="hero-green">BEN 10 ALIEN</span> ARE YOU?</h2>
+            <p class="quiz-subtitle">
+              Answer 4 tactical field questions to calibrate your bio-frequency and discover your ultimate alien transformation match!
+            </p>
+          </div>
+
+          <div id="quiz-body" class="quiz-body">
+            <!-- Questions rendered via app.js -->
+          </div>
+
+          <!-- Quiz Result Display -->
+          <div id="quiz-result" class="quiz-result hidden">
+            <div class="result-badge">MATCH CONFIRMED (98.4%)</div>
+            <div class="result-avatar" id="result-avatar">🔥</div>
+            <h3 class="result-name" id="result-name">HEATBLAST</h3>
+            <p class="result-species" id="result-species">Pyronite from Pyros</p>
+            <p class="result-desc" id="result-desc">Your fiery determination and aggressive leadership make you a natural powerhouse!</p>
+            <div class="result-actions">
+              <button id="btn-quiz-transform" class="btn-primary">TRANSFORM TO THIS ALIEN</button>
+              <button id="btn-quiz-restart" class="btn-secondary">RETAKE QUIZ</button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ALIEN DETAIL MODAL (HUD POPUP) -->
+  <div id="alien-modal" class="modal-backdrop hidden">
+    <div class="modal-window">
+      <button class="modal-close" id="modal-close" title="Close Modal">&times;</button>
+      
+      <div class="modal-content" id="modal-content">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <div class="omnitrix-mini-badge">
+          <div class="mini-hourglass"></div>
+        </div>
+        <div>
+          <div class="footer-title">OMNITRIX DATABASE</div>
+          <div class="footer-copy">Tribute to Ben 10 created by Man of Action & Cartoon Network. Built with pure HTML, CSS & JavaScript.</div>
+        </div>
+      </div>
+      <div class="footer-right">
+        <a href="#omnitrix-station" class="back-top-btn">BACK TO TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
